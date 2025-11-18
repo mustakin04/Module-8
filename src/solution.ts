@@ -76,6 +76,22 @@ const printBookDetails = (book: Book): string => {
 };
 
 //problem-7
+function getUniqueValues<T extends string | number>(arr1: T[], arr2: T[]): T[] {
+  return [...new Set([...arr1, ...arr2])];
+}
+
+// problem-8
+function calculateTotalPrice<T extends { price: number; quantity: number; discount?: number }>(
+  products: T[]
+): number {
+  return products
+    .map(product => {
+      const total = product.price * product.quantity;
+      const discountAmount = product.discount ? (total * product.discount) / 100 : 0;
+      return total - discountAmount;
+    })
+    .reduce((sum, current) => sum + current, 0);
+}
 
 
 
