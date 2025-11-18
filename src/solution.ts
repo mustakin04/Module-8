@@ -1,0 +1,66 @@
+const  formatValue=(value:string|number|boolean)=>{
+    if(typeof value==="string"){
+        return value.toUpperCase()
+    }
+    if(typeof value==="number"){
+        return value*10
+    }
+    if(typeof value==="boolean")
+    {
+        return value ===true ? false:true
+    }
+    return value;
+}
+
+    
+
+
+function getLength(value: string | any[]): number {
+  if (typeof value === "string") {
+    return value.length;
+  }
+
+  if (Array.isArray(value)) {
+    return value.length;
+  }
+}
+
+
+class Person {
+  name: string;
+  age: number;
+
+  constructor(name: string, age: number) {
+    this.name = name;
+    this.age = age;
+  }
+
+  getDetails(): string {
+    return `'Name: ${this.name}, Age: ${this.age}'`;
+  }
+}
+
+
+//problem-4
+function filterByRating(items: { title: string; rating: number }[]) {
+  const books = [];
+
+  for (let i = 0; i < items.length; i++) {
+    const item = items[i];
+
+    if (item && item.rating >= 4) {
+      books.push(item);
+    }
+  }
+
+  return books;
+}
+
+// prblem:-5
+const filterActiveUsers=<T extends {isActive:boolean}>(users:T[])=>{
+     return users.filter((user)=>user.isActive===true)
+      
+}
+
+
+
